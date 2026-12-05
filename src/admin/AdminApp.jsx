@@ -4,6 +4,11 @@ import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
 
+import GeneralSettings from './pages/GeneralSettings';
+
+
+import AIConfiguration from './pages/AIConfiguration';
+
 function AdminApp() {
 
     const [activePage, setActivePage] = useState('dashboard');
@@ -24,9 +29,9 @@ function AdminApp() {
 
                     {activePage === 'dashboard' && <Dashboard />}
 
-                    {activePage === 'general' && <h2>General Settings – Coming Soon</h2>}
+                    {activePage === 'general' && <GeneralSettings />}
 
-                    {activePage === 'ai' && <h2>AI Configuration – Coming Soon</h2>}
+                    {activePage === 'ai' && <AIConfiguration />}
 
                     {activePage === 'appearance' && <h2>Appearance – Coming Soon</h2>}
 

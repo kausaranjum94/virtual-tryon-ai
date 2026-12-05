@@ -326,3 +326,86 @@
         padding: 18px 15px;
     }
 }
+
+
+.vta-page-heading {
+    margin-bottom: 24px;
+}
+
+.vta-page-heading h2 {
+    margin-bottom: 8px;
+}
+
+.vta-settings-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 750px;
+}
+
+.vta-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.vta-form-group label {
+    font-weight: 600;
+    color: #374151;
+}
+
+.vta-form-group input,
+.vta-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+}
+
+.vta-api-key-field {
+    display: flex;
+    gap: 8px;
+}
+
+.vta-api-key-field input {
+    flex: 1;
+}
+
+.vta-ai-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 20px;
+}
+
+.vta-status-badge {
+    background: #f3f4f6;
+    color: #6b7280;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.vta-save-button {
+    background: #635bff;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.vta-save-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.vta-help-text {
+    color: #6b7280;
+    font-size: 12px;
+    margin-top: 16px;
+}

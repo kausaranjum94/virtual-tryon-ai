@@ -20,13 +20,19 @@ class VTA_Plugin {
 
     public function init() {
 
-         require_once VTA_PATH . 'includes/class-enqueue.php';
+        require_once VTA_PATH . 'includes/class-enqueue.php';
+        require_once VTA_PATH . 'includes/class-settings.php';
+        require_once VTA_PATH . 'includes/class-ai-config.php';
+
 
         $enqueue = new VTA_Enqueue();
         $enqueue->init();
 
         $settings = new VTA_Settings();
         $settings->init();
+
+        $ai_config = new VTA_AI_Config();
+        $ai_config->init();
 
         add_action(
             'admin_menu',
