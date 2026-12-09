@@ -23,6 +23,8 @@ class VTA_Plugin {
         require_once VTA_PATH . 'includes/class-enqueue.php';
         require_once VTA_PATH . 'includes/class-settings.php';
         require_once VTA_PATH . 'includes/class-ai-config.php';
+        require_once VTA_PATH . 'includes/class-mock-provider.php';
+        require_once VTA_PATH . 'includes/class-image-upload.php';
 
 
         $enqueue = new VTA_Enqueue();
@@ -33,6 +35,12 @@ class VTA_Plugin {
 
         $ai_config = new VTA_AI_Config();
         $ai_config->init();
+
+        $mock_provider = new VTA_Mock_Provider();
+        $mock_provider->init();
+
+        $image_upload = new VTA_Image_Upload();
+        $image_upload->init();
 
         add_action(
             'admin_menu',

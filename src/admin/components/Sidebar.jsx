@@ -3,6 +3,7 @@ const menuItems = [
     { id: 'general', label: 'General Settings', icon: '⚙' },
     { id: 'ai', label: 'AI Configuration', icon: '✧' },
     { id: 'appearance', label: 'Appearance', icon: '◈' },
+    { id: 'tryon', label: 'Try-On Studio', icon: '◈' },
 ];
 
 function Sidebar({ activePage, setActivePage }) {

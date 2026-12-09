@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
+import TryOnStudio from './pages/TryOnStudio';
 
 import GeneralSettings from './pages/GeneralSettings';
 
@@ -32,6 +33,8 @@ function AdminApp() {
                     {activePage === 'general' && <GeneralSettings />}
 
                     {activePage === 'ai' && <AIConfiguration />}
+
+                    {activePage === 'tryon' && <TryOnStudio />}
 
                     {activePage === 'appearance' && <h2>Appearance – Coming Soon</h2>}
 

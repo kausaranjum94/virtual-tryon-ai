@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function AIConfiguration() {
     const [provider, setProvider] = useState('');
@@ -8,6 +7,104 @@ function AIConfiguration() {
     const [model, setModel] = useState('');
 
     const [showApiKey, setShowApiKey] = useState(false);
+    const [hasApiKey, setHasApiKey] = useState(false);
+
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
+
+    // Load saved configuration when the page opens.
+    useEffect(() => {
+        const loadConfig = async () => {
+            try {
+                const response = await fetch(
+                    window.vtaConfig.apiUrl + 'ai-config',
+                    {
+                        method: 'GET',
+                        headers: {
+                            'X-WP-Nonce': window.vtaConfig.nonce,
+                        },
+                        credentials: 'same-origin',
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Unable to load configuration.');
+                }
+
+                setProvider(data.provider || '');
+                setEndpoint(data.endpoint || '');
+                setModel(data.model || '');
+                setHasApiKey(data.has_api_key || false);
+
+            } catch (err) {
+                setError(err.message || 'Something went wrong.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadConfig();
+    }, []);
+
+    // Save configuration to WordPress.
+    const handleSave = async () => {
+        setError('');
+        setSuccess('');
+        setSaving(true);
+
+        try {
+            const payload = {
+                provider,
+                endpoint,
+                model,
+            };
+
+            // Send the API key only when the user enters a new one.
+            if (apiKey.trim()) {
+                payload.api_key = apiKey.trim();
+            }
+
+            const response = await fetch(
+                window.vtaConfig.apiUrl + 'ai-config',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-WP-Nonce': window.vtaConfig.nonce,
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload),
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to save configuration.');
+            }
+
+            setHasApiKey(true);
+            setApiKey('');
+            setSuccess('AI configuration saved successfully.');
+
+        } catch (err) {
+            setError(err.message || 'Something went wrong.');
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    if (loading) {
+        return (
+            <div className="vta-settings">
+                <p>Loading AI configuration...</p>
+            </div>
+        );
+    }
 
     return (
         <div className="vta-settings">
@@ -46,7 +143,11 @@ function AIConfiguration() {
                             type={showApiKey ? 'text' : 'password'}
                             value={apiKey}
                             onChange={(e) => setApiKey(e.target.value)}
-                            placeholder="Enter your API key"
+                            placeholder={
+                                hasApiKey
+                                    ? 'Leave blank to keep the saved API key'
+                                    : 'Enter your API key'
+                            }
                             autoComplete="new-password"
                         />
 
@@ -82,23 +183,41 @@ function AIConfiguration() {
                 </div>
 
                 <div className="vta-ai-status">
-                    <span>Connection Status</span>
+                    <span>Configuration Status</span>
+
                     <span className="vta-status-badge">
-                        Not Configured
+                        {hasApiKey ? 'Configured' : 'Not Configured'}
                     </span>
                 </div>
+
+                {error && (
+                    <p className="vta-error-message">
+                        {error}
+                    </p>
+                )}
+
+                {success && (
+                    <p className="vta-success-message">
+                        {success}
+                    </p>
+                )}
 
                 <button
                     type="button"
                     className="vta-save-button"
-                    disabled={!provider || !apiKey.trim()}
+                    onClick={handleSave}
+                    disabled={
+                        saving ||
+                        !provider ||
+                        (!apiKey.trim() && !hasApiKey)
+                    }
                 >
-                    Save AI Configuration
+                    {saving ? 'Saving...' : 'Save AI Configuration'}
                 </button>
 
                 <p className="vta-help-text">
-                    Your API key will be stored securely on the
-                    WordPress server. Never expose it in frontend code.
+                    Your API key is stored in the WordPress database
+                    and is not returned to the React application.
                 </p>
 
             </div>
