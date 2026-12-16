@@ -18,6 +18,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 admin: resolve(rootDir, 'src/admin/index.jsx'),
+                frontend: resolve(rootDir, 'src/frontend/index.jsx'),
             },
 
             output: {
@@ -25,6 +26,10 @@ export default defineConfig({
 
                 assetFileNames: (assetInfo) => {
                     if (assetInfo.name?.endsWith('.css')) {
+                        if (assetInfo.name.includes('frontend')) {
+                            return 'frontend.css';
+                        }
+
                         return 'admin.css';
                     }
 

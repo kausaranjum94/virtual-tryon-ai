@@ -68,7 +68,7 @@ class VTA_Enqueue {
 
     public function add_module_type($tag, $handle, $src) {
 
-        if ($handle !== 'vta-admin') {
+        if (!in_array($handle, ['vta-admin', 'vta-frontend'], true)) {
             return $tag;
         }
 

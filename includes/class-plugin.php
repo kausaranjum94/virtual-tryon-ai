@@ -25,6 +25,8 @@ class VTA_Plugin {
         require_once VTA_PATH . 'includes/class-ai-config.php';
         require_once VTA_PATH . 'includes/class-mock-provider.php';
         require_once VTA_PATH . 'includes/class-image-upload.php';
+        require_once VTA_PATH . 'includes/class-woocommerce.php';
+        require_once VTA_PATH . 'includes/class-customer-upload.php';
 
 
         $enqueue = new VTA_Enqueue();
@@ -41,6 +43,12 @@ class VTA_Plugin {
 
         $image_upload = new VTA_Image_Upload();
         $image_upload->init();
+
+        $woocommerce = new VTA_WooCommerce();
+        $woocommerce->init();
+
+        $customer_upload = new VTA_Customer_Upload();
+        $customer_upload->init();
 
         add_action(
             'admin_menu',
